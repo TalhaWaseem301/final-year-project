@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/rss-parser/3.9.0/parser.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Detection Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-QH/2YVFZvZjMyz5I2qzHJ7teZhwlUIOH6VNySrmAQtPfbUunrqF/7GSrRCY3Nnxm/xT9inTExW7EzwqOlUTQag=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Your existing CSS styles here */
+
+
+        h1,
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            border: 1px solid #000000;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        canvas {
+            display: block;
+            margin: 20px auto;
+            background-color: #fff;
+            width: calc(80% - 50px);
+            /* Adjusted width */
+            max-width: 400px;
+            height: auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Add your CSS styles here */
+
+
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+
+            transition: background-color 0.3s ease;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            background:
+                linear-gradient(to right, #000000, #333333, #666666, #999999, #CCCCCC);
+        }
+
+        nav {
+            background-color: #444;
+            padding: 10px 20px;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            text-align: center;
+            padding: 20px;
+            transition: padding 0.3s ease;
+        }
+
+        section {
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            transition: margin-bottom 0.3s ease;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 20px;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-image {
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fffcfc;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            transition: margin-bottom 0.3s ease;
+            background:
+
+                linear-gradient(to right, rgba(62, 81, 81, 0.3), rgba(222, 203, 164, 0.4)),
+                url('https://www.cpomagazine.com/wp-content/uploads/2021/06/two-more-cyber-attacks-on-us-water-supply-highlights-concerns-about-vulnerabilities-but-sensational-headlines-sometimes-overstate-the-threat-to-public-safety_1500.jpg') center center/cover no-repeat;
+
+
+        }
+
+        .quote-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .hacker-icon {
+            color: #f44336;
+            margin-right: 10px;
+        }
+
+        /* Remove the numbering from the ordered list */
+        ol {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        /* Add styles for the attack box */
+        .attack-box {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: 'Roboto', sans-serif;
+            /* Changed font */
+            color: #333;
+        }
+
+        .attack-box h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #444;
+        }
+
+        .attack-box textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+            /* Changed font */
+            color: #333;
+        }
+
+        .loading-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .loading-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #4caf50;
+            animation: loadingAnimation 3s infinite;
+        }
+
+        /* Animation for loading bar */
+        @keyframes loadingAnimation {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        /* Style for loading bar */
+        .loading-bar {
+            width: 0%;
+            height: 5px;
+            background-color: #4CAF50;
+            animation: loadingAnimation 3s linear forwards;
+        }
+
+        /* Add this class when loading */
+        .loading {
+            animation-play-state: running;
+        }
+
+
+
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 100% 50%;
+            }
+
+            10% {
+                background-position: 90% 40%;
+            }
+
+            20% {
+                background-position: 80% 30%;
+            }
+
+            30% {
+                background-position: 70% 40%;
+            }
+
+            40% {
+                background-position: 60% 50%;
+            }
+
+            50% {
+                background-position: 50% 50%;
+            }
+
+            60% {
+                background-position: 40% 60%;
+            }
+
+            70% {
+                background-position: 30% 70%;
+            }
+
+            80% {
+                background-position: 20% 80%;
+            }
+
+            90% {
+                background-position: 10% 90%;
+            }
+
+            100% {
+                background-position: 0% 100%;
+            }
+        }
+
+        /* Color transition for the About section */
+        section#about {
+            background-color: #fff;
+            transition: background-color 0.3s ease;
+            color: #CCCCCC;
+            background:
+                linear-gradient(to right, #000000, #111111, #222222, #333333, #444444);
+            background-size: 500% 100%;
+            /* Five color stops means 100% / 5 = 20%, and animation moves from right to left so 100%*5 = 500% */
+            animation: gradientAnimation 3s linear infinite;
+
+
+        }
+
+        section#Home {
+            color: #353535;
+            background:
+                linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(17, 17, 17, 0.6), rgba(34, 34, 34, 0.6), rgba(51, 51, 51, 0.6), rgba(68, 68, 68, 0.6));
+            background-size: 500% 100%;
+            /* Five color stops means 100% / 5 = 20%, and animation moves from right to left so 100%*5 = 500% */
+            animation: gradientAnimation 7s linear infinite;
+        }
+
+
+        /* Popup content */
+        .popup-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 50%;
+            /* Could be more or less, depending on screen size */
+            position: relative;
+            /* Added */
+        }
+
+        /* Loading bar */
+        .loading-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .loading-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #4caf50;
+            animation: loading 3s infinite;
+            /* Adjust timing as needed */
+        }
+
+        /* Close button */
+        .close {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Animation for loading bar */
+        @keyframes loadingAnimation {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        /* Style for loading bar */
+        .loading-bar {
+            width: 0%;
+            height: 5px;
+            background-color: #4CAF50;
+            animation: loadingAnimation 3s linear forwards;
+        }
+
+        /* Add this class when loading */
+        .loading {
+            animation-play-state: running;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1><i class="fas fa-shield-alt"></i> Cyber Detection Website</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#Home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="#services"><i class="fas fa-server"></i> Services</a></li>
+        </ul>
+    </nav>
+
+
+    <div class="hero-image">
+        <h2>Welcome to Cyber Detection</h2>
+    </div>
+
+    <main>
+        <section id="Home">
+
+            <h2>Quotes on Cybersecurity</h2>
+            <p id="quote-text"></p>
+            <h2><i class="fas fa-user-secret hacker-icon"></i> World's Most Dangerous Hackers</h2>
+            <h3 id="hacker-name"></h3>
+            <p id="hacker-description"></p>
+            <p id="hacker-attack"></p>
+        </section>
+
+        <section id="services">
+            <h2>Services</h2>
+            <!-- Dropdown button to switch between network and attack -->
+            <div style="text-align: center;">
+                <select id="service-dropdown" onchange="toggleSection()">
+                    <option value="network">Network Usage</option>
+                    <option value="attack">Attack</option>
+                </select>
+            </div>
+
+            <!-- Network Usage section -->
+            <div id="network-section">
+                <h2>Network Usage</h2>
+                <!-- Your network-related content here -->
+                <!-- Table to display network data -->
+                <h3>Network Data</h3>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Interface</th>
+                            <th>Bytes Sent</th>
+                            <th>Bytes Received</th>
+                        </tr>
+                    </thead>
+                    <tbody id="network-table">
+                        <!-- Table rows will be dynamically added here -->
+                    </tbody>
+                </table>
+
+                <!-- Section for CSV data -->
+                <div id="csv-section">
+                    <h3>CSV Data</h3>
+                    <!-- Display the HTML table -->
+                    {{ html_table | safe }}
+                </div>
+                <!-- CSV Data -->
+
+                <!-- Bytes Sent -->
+                <h3 id="bytes-sent-label" style="display: none;">Bytes Sent</h3>
+                <canvas id="sent-chart" style="display: none;"></canvas>
+                <!-- Bytes Received -->
+                <h3 id="bytes-received-label" style="display: none;">Bytes Received</h3>
+                <canvas id="received-chart" style="display: none;"></canvas>
+
+                <!-- Bar chart canvas -->
+                <canvas id="bar-chart" style="display: none;"></canvas>
+
+
+                <!-- Dropdown button to switch between bytes sent, bytes received, and pie chart -->
+                <div style="text-align: center;">
+                    <select id="chart-dropdown" onchange="switchChart()">
+                        <option value="bar-chart" selected>Bar Chart</option>
+                        <option value="sent-chart">Bytes Sent</option>
+                        <option value="received-chart">Bytes Received</option>
+                    </select>
+                </div>
+
+
+            </div>
+
+
+            <!-- Attack section -->
+            <div id="attack-section">
+                <div style="text-align: center; margin-top: 20px;">
+                    <select id="attack-dropdown" onchange="updatePieChart2()">
+                        <!-- Loop through attack types -->
+                        {% for attack_type in attack_types %}
+                        <option value="{{ attack_type }}">{{ attack_type }}</option>
+                        {% endfor %}
+                    </select>
+                    <!-- Button to start attack -->
+                    <button onclick="startAttackPrediction()">Start Attack Prediction</button>
+                    <!-- The pop-up window -->
+                    <div id="popup" class="popup">
+                        <div class="popup-content attack-box">
+                            <!-- Close button -->
+                            <span class="close" onclick="closePopup()">&times;</span>
+                            <!-- Loading bar -->
+                            <div class="loading-bar-container">
+                                <div class="loading-bar"></div>
+                            </div>
+                            <!-- Result section -->
+                            <div class="result-section" style="display: none;">
+                                <h2>Attack Results</h2>
+                                <textarea id="return-value" rows="8" cols="50"></textarea>
+                            </div>
+
+                            <!-- Button to block attack -->
+                            <button onclick="blockAttack()">Block Attack</button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <script>
+                function toggleSection() {
+                    var dropdown = document.getElementById("service-dropdown");
+                    var selectedOption = dropdown.options[dropdown.selectedIndex].value;
+
+                    var networkSection = document.getElementById("network-section");
+                    var attackSection = document.getElementById("attack-section");
+
+                    if (selectedOption === "network") {
+                        networkSection.style.display = "block";
+                        attackSection.style.display = "none";
+                    } else if (selectedOption === "attack") {
+                        networkSection.style.display = "none";
+                        attackSection.style.display = "block";
+                    }
+                }
+            </script>
+
+            <section id="about">
+                <h2>About</h2>
+                <p>As students of FAST Peshawar, we are working on our final year project (FYP) focused on developing a
+                    cyber attack detection system using machine learning (ML) techniques.</p>
+                <p>This system aims to enhance cybersecurity measures by leveraging advanced ML algorithms to detect and
+                    mitigate various cyber threats effectively.</p>
+
+                <h3>Students:</h3>
+                <ol>
+                    <li>Muhammad Hamza</li>
+                    <li>Izaan</li>
+                    <li>Muhammad Talha</li>
+                </ol>
+
+                <h3>Supervisor:</h3>
+                <p>Doctor Muhammad Amin</p>
+            </section>
+    </main>
+
+    <!-- Include Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        function switchChart() {
+            var dropdown = document.getElementById("chart-dropdown");
+            var chartType = dropdown.options[dropdown.selectedIndex].value;
+
+            // Hide all charts and their labels initially
+            document.getElementById("bar-chart").style.display = "none";
+            document.getElementById("bytes-sent-label").style.display = "none";
+            document.getElementById("sent-chart").style.display = "none";
+            document.getElementById("bytes-received-label").style.display = "none";
+            document.getElementById("received-chart").style.display = "none";
+
+            // Show the selected chart and its label
+            if (chartType === "sent-chart") {
+                document.getElementById("bytes-sent-label").style.display = "block";
+                document.getElementById("sent-chart").style.display = "block";
+            } else if (chartType === "received-chart") {
+                document.getElementById("bytes-received-label").style.display = "block";
+                document.getElementById("received-chart").style.display = "block";
+            } else {
+                document.getElementById("bar-chart").style.display = "block";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var htmlTableData = {{ html_table_data | tojson | safe
+        }};
+
+        var labels = htmlTableData.map(function (row) {
+            return row.Attack;
+        });
+
+        var counts = htmlTableData.map(function (row) {
+            return row.Count;
+        });
+
+        var colors = [
+            'rgba(255, 99, 132, 0.5)',
+            'rgba(54, 162, 235, 0.5)',
+            'rgba(255, 206, 86, 0.5)',
+            'rgba(75, 192, 192, 0.5)',
+            'rgba(153, 102, 255, 0.5)',
+            'rgba(255, 159, 64, 0.5)',
+            'rgba(255, 0, 0, 0.5)',
+            'rgba(0, 255, 0, 0.5)',
+            'rgba(0, 0, 255, 0.5)',
+            'rgba(128, 128, 128, 0.5)',
+            'rgba(0, 128, 128, 0.5)',
+            'rgba(128, 0, 128, 0.5)',
+            'rgba(255, 165, 0, 0.5)',
+            'rgba(255, 255, 0, 0.5)',
+            'rgba(0, 255, 255, 0.5)',
+            'rgba(255, 0, 255, 0.5)',
+            'rgba(192, 192, 192, 0.5)',
+            'rgba(128, 128, 0, 0.5)',
+            'rgba(128, 0, 0, 0.5)',
+            'rgba(0, 128, 0, 0.5)',
+            // Add more colors if needed
+        ];
+
+        var ctx = document.getElementById('bar-chart').getContext('2d');
+        var barChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Attack Count',
+                    data: counts,
+                    backgroundColor: colors,
+                    borderColor: colors,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true
+                        }
+                    }]
+                }
+            }
+        });
+                });
+
+
+        var sentChart, receivedChart;
+        var interfaces, bytesSent, bytesReceived;
+
+        function updateDatasetTable(dataset) {
+            var tableBody = document.getElementById('network-table');
+            tableBody.innerHTML = ''; // Clear existing rows
+            dataset.forEach(row => {
+                var newRow = document.createElement('tr');
+                Object.values(row).forEach(value => {
+                    var newCell = document.createElement('td');
+                    newCell.textContent = value;
+                    newRow.appendChild(newCell);
+                });
+                tableBody.appendChild(newRow);
+            });
+        }
+
+        function updateNetworkData() {
+            fetch('/network_data')
+                .then(response => response.json())
+                .then(data => {
+                    // Extract interfaces and their corresponding bytes sent and received
+                    interfaces = data.map(item => item.interface);
+                    bytesSent = data.map(item => item.bytes_sent);
+                    bytesReceived = data.map(item => item.bytes_received);
+
+                    // Update table with network data
+                    var tableBody = document.getElementById('network-table');
+                    tableBody.innerHTML = ''; // Clear existing rows
+                    for (var i = 0; i < interfaces.length; i++) {
+                        var newRow = document.createElement('tr');
+                        newRow.innerHTML = `
+                                    <td>${interfaces[i]}</td>
+                                    <td>${bytesSent[i]}</td>
+                                    <td>${bytesReceived[i]}</td>
+                                `;
+                        tableBody.appendChild(newRow);
+                    }
+
+                    if (!sentChart && !receivedChart) {
+                        // Create chart for bytes sent
+                        var sentCtx = document.getElementById('sent-chart').getContext('2d');
+                        sentChart = new Chart(sentCtx, {
+                            type: 'line',
+                            data: {
+                                labels: interfaces,
+                                datasets: [{
+                                    label: 'Bytes Sent',
+                                    data: bytesSent,
+                                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                                    borderColor: 'rgba(75, 192, 192, 1)',
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                scales: {
+                                    yAxes: [{
+                                        ticks: {
+                                            beginAtZero: true
+                                        }
+                                    }]
+                                }
+                            }
+                        });
+
+                        // Create chart for bytes received
+                        var receivedCtx = document.getElementById('received-chart').getContext('2d');
+                        receivedChart = new Chart(receivedCtx, {
+                            type: 'line',
+                            data: {
+                                labels: interfaces,
+                                datasets: [{
+                                    label: 'Bytes Received',
+                                    data: bytesReceived,
+                                    backgroundColor: 'rgba(192, 75, 192, 0.2)',
+                                    borderColor: 'rgba(192, 75, 192, 1)',
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                scales: {
+                                    yAxes: [{
+                                        ticks: {
+                                            beginAtZero: true
+                                        }
+                                    }]
+                                }
+                            }
+                        });
+                    } else {
+                        // Update chart for bytes sent
+                        sentChart.data.labels = interfaces;
+                        sentChart.data.datasets[0].data = bytesSent;
+                        sentChart.update();
+
+                        // Update chart for bytes received
+                        receivedChart.data.labels = interfaces;
+                        receivedChart.data.datasets[0].data = bytesReceived;
+                        receivedChart.update();
+                    }
+                })
+                .finally(() => {
+                    // Schedule the next update after 10 seconds
+                    setTimeout(updateNetworkData, 100);
+                });
+        }
+
+        // Initial call to update data
+        updateNetworkData();
+    </script>
+
+    <script>
+        // Smooth scrolling functionality
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+
+    <!-- attack page -->
+    <script>
+        // Sample data for pie chart
+        const pieChartData = {
+            labels: ['Category 1', 'Category 2', 'Category 3'],
+            datasets: [{
+                data: [300, 50, 100],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.5)',
+                    'rgba(54, 162, 235, 0.5)',
+                    'rgba(255, 206, 86, 0.5)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        var pieChart;
+
+        function updatePieChart() {
+            var dropdown = document.getElementById("attack-dropdown");
+            var selectedOption = dropdown.options[dropdown.selectedIndex].value;
+
+            // Assuming you have a function to fetch data for the selected attack
+            // Replace fetchDataForAttack with your own function to fetch data for the selected attack
+            var dataForSelectedAttack = fetchDataForAttack(selectedOption);
+
+            // Update pie chart data
+            pieChart.data.labels = dataForSelectedAttack.labels;
+            pieChart.data.datasets[0].data = dataForSelectedAttack.data;
+            pieChart.update();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var ctx = document.getElementById('pie-chart').getContext('2d');
+            pieChart = new Chart(ctx, {
+                type: 'pie',
+                data: pieChartData
+            });
+        });
+
+        //fetch data for quotes
+        // Array of cybersecurity quotes
+        const cybersecurityQuotes = [
+            "The only truly secure system is one that is powered off, cast in a block of concrete and sealed in a lead-lined room with armed guards. - Gene Spafford",
+            "There are only two types of companies: those that have been hacked, and those that will be. - Robert S. Mueller",
+            "Cybersecurity is much more than a matter of IT. It's a matter of national security. - Leon Panetta",
+            "The Internet was meant to make the planet a smaller place. But with the rise of cyber threats, it has become a battleground. - Bill Powers",
+            "You can't defend. You can't prevent. The only thing you can do is detect and respond. - Bruce Schneier",
+            "It takes 20 years to build a reputation and few minutes of cyber-incident to ruin it. - Stephane Nappo",
+            "In the cyberworld, there is no silver bullet for security. - Harvey Pitt",
+            "Privacy is dead, and social media hold the smoking gun. - Pete Cashmore",
+            "The only truly secure system is one that is powered off, cast in a block of concrete and sealed in a lead-lined room with armed guards. - Gene Spafford",
+            "The Internet was meant to make the planet a smaller place. But with the rise of cyber threats, it has become a battleground. - Bill Powers",
+            "Cybersecurity is much more than a matter of IT. It's a matter of national security. - Leon Panetta",
+            "Cybersecurity is a shared responsibility, and it boils down to this: in cybersecurity, the more systems we secure, the more secure we all are. - Jeh Johnson",
+            "The only truly secure system is one that is powered off, cast in a block of concrete and sealed in a lead-lined room with armed guards. - Gene Spafford",
+            "You can't defend. You can't prevent. The only thing you can do is detect and respond. - Bruce Schneier",
+            "It takes 20 years to build a reputation and few minutes of cyber-incident to ruin it. - Stephane Nappo",
+            "In the cyberworld, there is no silver bullet for security. - Harvey Pitt",
+            "Privacy is dead, and social media hold the smoking gun. - Pete Cashmore",
+            "Cybersecurity is a shared responsibility, and it boils down to this: in cybersecurity, the more systems we secure, the more secure we all are. - Jeh Johnson",
+            "The Internet was meant to make the planet a smaller place. But with the rise of cyber threats, it has become a battleground. - Bill Powers",
+            "Cybersecurity is much more than a matter of IT. It's a matter of national security. - Leon Panetta",
+            "You can't defend. You can't prevent. The only thing you can do is detect and respond. - Bruce Schneier",
+            "It takes 20 years to build a reputation and few minutes of cyber-incident to ruin it. - Stephane Nappo",
+            "In the cyberworld, there is no silver bullet for security. - Harvey Pitt",
+            "Privacy is dead, and social media hold the smoking gun. - Pete Cashmore",
+            "Cybersecurity is a shared responsibility, and it boils down to this: in cybersecurity, the more systems we secure, the more secure we all are. - Jeh Johnson",
+            "The only truly secure system is one that is powered off, cast in a block of concrete and sealed in a lead-lined room with armed guards. - Gene Spafford",
+            "You can't defend. You can't prevent. The only thing you can do is detect and respond. - Bruce Schneier",
+            "It takes 20 years to build a reputation and few minutes of cyber-incident to ruin it. - Stephane Nappo",
+            "In the cyberworld, there is no silver bullet for security. - Harvey Pitt",
+            "Privacy is dead, and social media hold the smoking gun. - Pete Cashmore",
+            "Cybersecurity is a shared responsibility, and it boils down to this: in cybersecurity, the more systems we secure, the more secure we all are. - Jeh Johnson"
+            // Add more quotes as needed
+        ];
+
+        // Function to select a random quote
+        function getRandomQuote() {
+            return cybersecurityQuotes[Math.floor(Math.random() * cybersecurityQuotes.length)];
+        }
+
+        // Function to display a random quote
+        function displayRandomQuote() {
+            const quoteElement = document.getElementById('quote-text');
+            const randomQuote = getRandomQuote();
+            quoteElement.textContent = randomQuote;
+        }
+
+        // Display a random quote when the page loads
+        displayRandomQuote();
+
+        // Change the quote every 20 seconds
+        setInterval(displayRandomQuote, 5000);
+
+
+        // Array of objects containing information about top hackers and their attacks
+        const hackers = [
+            {
+                name: "Kevin Mitnick",
+                description: "Kevin Mitnick gained notoriety as a hacker in the 1980s and 1990s for his high-profile computer intrusions. He was known for his social engineering skills and ability to bypass security measures. Mitnick's exploits led to his arrest and eventual conviction, after which he became a cybersecurity consultant.",
+                attack: "Mitnick's most famous attacks include infiltrating computer systems of major corporations and stealing sensitive data, such as source code and customer information."
+            },
+            {
+                name: "Adrian Lamo",
+                description: "Adrian Lamo, also known as the 'Homeless Hacker,' gained attention for his unauthorized access to several high-profile computer networks, including those of Microsoft, The New York Times, and Yahoo!. Lamo reported security vulnerabilities to the affected organizations but was later prosecuted for his actions.",
+                attack: "Lamo's most notable attack was breaching the internal network of The New York Times and adding himself to the list of expert sources in the database."
+            },
+            {
+                name: "Jonathan James",
+                description: "Jonathan James, known by his online alias 'c0mrade,' was the first juvenile to be imprisoned for cybercrime in the United States. He gained notoriety for hacking into various government and commercial networks, including those of NASA and the Department of Defense. James committed suicide in 2008 while under investigation for cybercrimes.",
+                attack: "James' most infamous attack involved hacking into NASA's network and stealing software worth millions of dollars, including code related to the International Space Station."
+            },
+            // Add more hackers and their information as needed
+        ];
+
+        // Function to display random hacker information
+        function displayRandomHacker() {
+            // Select a random hacker object from the array
+            const randomIndex = Math.floor(Math.random() * hackers.length);
+            const randomHacker = hackers[randomIndex];
+
+            // Display the hacker information on the website
+            document.getElementById("hacker-name").textContent = randomHacker.name;
+            document.getElementById("hacker-description").textContent = randomHacker.description;
+            document.getElementById("hacker-attack").textContent = randomHacker.attack;
+        }
+
+        // Call the function to display random hacker information when the page loads
+        displayRandomHacker();
+
+        setIntervaldisplay(RandomHacker, 5000);
+
+
+
+
+        <!-- attack button -->
+        // Function to open the pop-up window and start loading animation
+        function openPopup() {
+            var popup = document.getElementById("popup");
+            var loadingBar = document.querySelector(".loading-bar");
+            var resultSection = document.querySelector(".result-section");
+
+            // Show the popup
+            popup.style.display = "block";
+
+            // Start the loading animation
+            loadingBar.classList.add("loading");
+
+            // Simulate a delay for demonstration purpose
+            setTimeout(function () {
+                // Stop the loading animation after a certain time (replace this with actual attack start logic)
+                loadingBar.classList.remove("loading");
+                // Show the result section
+                resultSection.style.display = "block";
+            }, 30); // Change the time as needed
+        }
+
+        // Function to close the pop-up window
+        function closePopup() {
+            var popup = document.getElementById("popup");
+            // Hide the popup
+            popup.style.display = "none";
+        }
+
+        var selectedAttackType = '';
+        let attackData = {};
+
+        function updatePieChart2() {
+            document.getElementById("return-value").value = "";
+            closePopup();
+            var dropdown = document.getElementById("attack-dropdown");
+            selectedAttackType = dropdown.value;
+        }
+
+
+        function startAttackPrediction() {
+            openPopup();
+            fetch('/get_attack_data', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ attack_type: selectedAttackType }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    // Display the returned data in the text box
+                    document.getElementById("return-value").value = JSON.stringify(data, null, 2);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+
+        }
+
+
+    </script>
+    <script>
+        function openPopup() {
+            var popup = document.getElementById("popup");
+            var loadingBar = document.querySelector(".loading-bar");
+            var resultSection = document.querySelector(".result-section");
+
+            // Check if loading has already been done
+            if (!localStorage.getItem('loadingDone')) {
+                // Show the popup
+                popup.style.display = "block";
+
+                // Start the loading animation
+                loadingBar.classList.add("loading");
+
+                // Simulate a delay for demonstration purpose
+                setTimeout(function () {
+                    // Stop the loading animation after a certain time (replace this with actual attack start logic)
+                    loadingBar.classList.remove("loading");
+
+                    // Mark loading as done
+                    localStorage.setItem('loadingDone', true);
+
+                    // Show the result section
+                    resultSection.style.display = "block";
+                }, 3000); // Change the time as needed
+            } else {
+                // If loading is already done, just show the popup with results
+                popup.style.display = "block";
+                resultSection.style.display = "block";
+            }
+        }
+
+        function closePopup() {
+            var popup = document.getElementById("popup");
+            // Hide the popup
+            popup.style.display = "none";
+        }
+
+        function updatePieChart2() {
+            document.getElementById("return-value").value = "";
+            closePopup();
+            var dropdown = document.getElementById("attack-dropdown");
+            selectedAttackType = dropdown.value;
+        }
+
+
+        function startAttackPrediction() {
+            fetch('/get_attack_data', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ attack_type: selectedAttackType }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    // Display the returned data in the text box
+                    document.getElementById("return-value").value = JSON.stringify(data, null, 2);
+
+                    // Show alert with returned data
+                    let attackType = data.prediction || "Unknown";
+                    let ipAddress = data.ip_address || "No IP address";
+                    let prediction = data.prediction || "No prediction";
+
+                    alert(`ATTACK HAPPEN\nAttack Type: ${attackType}\nIP Address: ${ipAddress}\nPrediction: ${prediction}`);
+
+                    openPopup(); // Show the popup after displaying the alert
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+
+        function blockAttack() {
+            fetch('/get_attack_data', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ attack_type: selectedAttackType }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    // Display the returned data in the text box
+                    document.getElementById("return-value").value = JSON.stringify(data, null, 2);
+
+                    // Show alert with returned data
+                    let attackType = data.prediction || "Unknown";
+                    let ipAddress = data.ip_address || "No IP address";
+                    let prediction = data.prediction || "No prediction";
+
+                    alert(`ATTACK BLOCKED\nAttack Type: ${attackType}\nIP Address: ${ipAddress}\nPrediction: ${prediction}`);
+
+                    openPopup(); // Show the popup after displaying the alert
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+    </script>
+
+
+</body>
+
+</html>
